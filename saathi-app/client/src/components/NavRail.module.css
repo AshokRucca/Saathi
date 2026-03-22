@@ -1,0 +1,105 @@
+/* NavRail.module.css — Google Material Design 3 Navigation Rail */
+
+.rail {
+  width: 80px;
+  background: var(--md-surface);
+  border-right: 1px solid var(--md-outline-variant);
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding: 12px 0 20px;
+  gap: 4px; flex-shrink: 0; overflow-y: auto;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+/* MD3 Navigation Rail Item */
+.item {
+  width: 64px; min-height: 56px;
+  border-radius: var(--shape-large);
+  border: none;
+  background: transparent; cursor: pointer;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; padding: 8px 4px;
+  position: relative; flex-shrink: 0;
+  color: var(--md-on-surface-variant);
+  transition: color var(--md-duration-short4) var(--md-motion-standard);
+  overflow: hidden;
+}
+
+/* MD3 State Layer */
+.item::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--md-on-surface);
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+  pointer-events: none;
+}
+.item:hover::before  { opacity: .08; }
+.item:focus::before  { opacity: .12; }
+.item:active::before { opacity: .16; }
+
+/* MD3 Active Indicator — Pill underneath icon */
+.item.on {
+  color: var(--md-on-secondary-container);
+}
+.item.on .indicator {
+  background: var(--md-secondary-container);
+}
+
+/* Indicator container (wraps icon) */
+.indicator {
+  width: 56px; height: 32px;
+  border-radius: var(--shape-full);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--md-duration-medium1) var(--md-motion-standard),
+              transform var(--md-duration-short4) var(--md-motion-spring);
+  position: relative;
+}
+.item:hover .indicator { transform: scale(1.04); }
+.item:active .indicator { transform: scale(.96); }
+.item:not(.on) .indicator { background: transparent; }
+
+.label   {
+  font-size: 12px; font-weight: 500; letter-spacing: .4px;
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  white-space: nowrap;
+}
+.labelSm {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .5px;
+}
+
+/* Week dot */
+.weekDot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  transition: transform var(--md-duration-short4) var(--md-motion-spring);
+}
+.item:hover .weekDot { transform: scale(1.25); }
+
+/* MD3 Badge */
+.badge {
+  position: absolute; top: 2px; right: 4px;
+  min-width: 16px; height: 16px; border-radius: 999px;
+  background: var(--md-error); color: var(--md-on-error);
+  font-size: 9px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 4px;
+  border: 2px solid var(--md-surface);
+}
+
+/* Section label */
+.sectionLabel {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--md-on-surface-variant);
+  padding: 0 8px;
+  margin: 4px 0 2px;
+  align-self: stretch; text-align: center;
+}
+
+.divider {
+  width: 40px; height: 1px;
+  background: var(--md-outline-variant);
+  margin: 6px 0;
+}

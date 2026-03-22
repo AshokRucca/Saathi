@@ -1,0 +1,669 @@
+/* ══════════════════════════════════════════════════════════════════
+   SAATHI — Google Material Design 3 Design System
+   Google Developer Expert Edition
+   Brand: Deep Purple #3D2B8E · Lavender #9B72CF · Amber #F5A623
+   Typography: Google Fonts — Roboto + Roboto Serif
+   Motion: MD3 Standard + Expressive curves
+═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Serif:ital,wght@0,400;0,600;1,400&family=Google+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
+
+/* ══════════════════════════════════════════════
+   MATERIAL DESIGN 3 — COLOR TOKENS
+   Saathi Purple brand → MD3 color scheme
+══════════════════════════════════════════════ */
+:root {
+  /* ── Primary (Saathi Deep Purple) ── */
+  --md-primary:            #4F378B;
+  --md-on-primary:         #FFFFFF;
+  --md-primary-container:  #EADDFF;
+  --md-on-primary-container: #21005D;
+
+  /* ── Secondary (Lavender) ── */
+  --md-secondary:          #625B71;
+  --md-on-secondary:       #FFFFFF;
+  --md-secondary-container:#E8DEF8;
+  --md-on-secondary-container: #1D192B;
+
+  /* ── Tertiary (Amber / Candle) ── */
+  --md-tertiary:           #7D5260;
+  --md-on-tertiary:        #FFFFFF;
+  --md-tertiary-container: #FFD8E4;
+  --md-on-tertiary-container: #31111D;
+
+  /* ── Error ── */
+  --md-error:              #B3261E;
+  --md-on-error:           #FFFFFF;
+  --md-error-container:    #F9DEDC;
+  --md-on-error-container: #410E0B;
+
+  /* ── Surface & Background ── */
+  --md-background:         #FFFBFE;
+  --md-on-background:      #1C1B1F;
+  --md-surface:            #FFFBFE;
+  --md-on-surface:         #1C1B1F;
+  --md-surface-variant:    #E7E0EC;
+  --md-on-surface-variant: #49454F;
+  --md-inverse-surface:    #313033;
+  --md-inverse-on-surface: #F4EFF4;
+  --md-inverse-primary:    #D0BCFF;
+
+  /* ── Outline ── */
+  --md-outline:            #79747E;
+  --md-outline-variant:    #CAC4D0;
+
+  /* ── Surface Tones ── */
+  --md-surface-1:          color-mix(in srgb, var(--md-primary) 5%, var(--md-surface));
+  --md-surface-2:          color-mix(in srgb, var(--md-primary) 8%, var(--md-surface));
+  --md-surface-3:          color-mix(in srgb, var(--md-primary) 11%, var(--md-surface));
+  --md-surface-4:          color-mix(in srgb, var(--md-primary) 12%, var(--md-surface));
+  --md-surface-5:          color-mix(in srgb, var(--md-primary) 14%, var(--md-surface));
+
+  /* ── Saathi Brand Legacy Aliases ── */
+  --brand:       #4F378B;
+  --brand-dk:    #381E72;
+  --brand-lt:    #EADDFF;
+  --brand-xlt:   #F6EDFF;
+  --lavender:    #9B72CF;
+  --lavender-lt: #D0BCFF;
+  --amber:       #F5A623;
+  --amber-lt:    #FFF3DC;
+
+  /* ── Status Colors ── */
+  --green:       #1E8A4C;
+  --green-lt:    #E3F5EC;
+  --green-bd:    #B8E6CA;
+  --red:         #B3261E;
+  --red-lt:      #F9DEDC;
+  --red-bd:      #F5BFBF;
+  --yellow:      #D97706;
+  --yellow-lt:   #FEF3C7;
+
+  /* ── Week Accent Colors ── */
+  --w1: #6750A4; --w2: #B5179E; --w3: #10B981; --w4: #F59E0B;
+
+  /* ── Surface System (legacy compat) ── */
+  --surf:    var(--md-surface);
+  --surf2:   var(--md-surface-1);
+  --surf3:   var(--md-surface-2);
+  --surf4:   var(--md-surface-3);
+  --on:      var(--md-on-surface);
+  --on2:     var(--md-on-surface-variant);
+  --on3:     var(--md-outline);
+  --outline: var(--md-outline-variant);
+  --outline2:var(--md-surface-variant);
+
+  /* ── MD3 Elevation Shadows ── */
+  --md-elevation-1: 0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
+  --md-elevation-2: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
+  --md-elevation-3: 0 4px 8px 3px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.30);
+  --md-elevation-4: 0 6px 10px 4px rgba(0,0,0,.15), 0 2px 3px rgba(0,0,0,.30);
+  --md-elevation-5: 0 8px 12px 6px rgba(0,0,0,.15), 0 4px 4px rgba(0,0,0,.30);
+
+  /* Legacy shadow aliases */
+  --sh1: var(--md-elevation-1);
+  --sh2: var(--md-elevation-2);
+  --sh3: var(--md-elevation-3);
+  --sh-amber: 0 4px 20px rgba(245,166,35,.35);
+
+  /* ── MD3 Shape Tokens ── */
+  --shape-none:        0px;
+  --shape-extra-small: 4px;
+  --shape-small:       8px;
+  --shape-medium:      12px;
+  --shape-large:       16px;
+  --shape-extra-large: 28px;
+  --shape-full:        9999px;
+
+  /* Legacy radii aliases */
+  --r4:    var(--shape-extra-small);
+  --r8:    var(--shape-small);
+  --r12:   var(--shape-medium);
+  --r16:   var(--shape-large);
+  --r24:   var(--shape-extra-large);
+  --rfull: var(--shape-full);
+
+  /* ── MD3 Motion Tokens ── */
+  --md-motion-standard:  cubic-bezier(.2,0,0,1);
+  --md-motion-decelerate:cubic-bezier(0,0,0,1);
+  --md-motion-accelerate:cubic-bezier(.3,0,1,1);
+  --md-motion-spring:    cubic-bezier(.34,1.56,.64,1);
+  --md-duration-short1:  50ms;
+  --md-duration-short2:  100ms;
+  --md-duration-short3:  150ms;
+  --md-duration-short4:  200ms;
+  --md-duration-medium1: 250ms;
+  --md-duration-medium2: 300ms;
+  --md-duration-medium3: 350ms;
+  --md-duration-medium4: 400ms;
+  --md-duration-long1:   450ms;
+  --md-duration-long2:   500ms;
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLBARS — MD3 Minimal
+══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--md-outline); }
+
+/* ══════════════════════════════════════════════
+   MD3 ANIMATIONS — Expressive Motion
+══════════════════════════════════════════════ */
+@keyframes md-fade-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes md-fade-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-8px) scale(.98); }
+}
+@keyframes md-slide-in-right {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes md-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes md-scale-in {
+  from { opacity: 0; transform: scale(.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes md-spring-in {
+  from { opacity: 0; transform: scale(.88) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes md-ripple {
+  from { transform: scale(0); opacity: .4; }
+  to   { transform: scale(2.5); opacity: 0; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:.45; } }
+@keyframes float {
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  33%{ transform: translateY(-8px) rotate(1deg); }
+  66%{ transform: translateY(-4px) rotate(-1deg); }
+}
+@keyframes flame {
+  0%,100%{ transform: scaleX(1) scaleY(1) rotate(-1deg); }
+  50%{ transform: scaleX(.88) scaleY(1.1) rotate(1.5deg); }
+}
+@keyframes glow {
+  0%,100%{ box-shadow: 0 0 20px rgba(245,166,35,.4); }
+  50%{ box-shadow: 0 0 40px rgba(245,166,35,.75); }
+}
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes barGrow {
+  from { width: 0; }
+  to   { width: var(--target-w, 100%); }
+}
+@keyframes slide-in-bottom {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes container-transform {
+  0%   { opacity: 0; transform: scale(.9) translateY(20px); }
+  60%  { opacity: 1; transform: scale(1.02) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes state-layer-hover {
+  from { opacity: 0; }
+  to   { opacity: .08; }
+}
+
+/* Utility animation classes */
+.fade-in    { animation: md-fade-in var(--md-duration-medium2) var(--md-motion-standard) both; }
+.fade-fast  { animation: md-fade-in var(--md-duration-short4) var(--md-motion-standard) both; }
+.pop-in     { animation: md-spring-in var(--md-duration-medium3) var(--md-motion-spring) both; }
+.slide-in   { animation: md-slide-in-right var(--md-duration-medium1) var(--md-motion-standard) both; }
+.slide-up   { animation: md-slide-up var(--md-duration-medium2) var(--md-motion-standard) both; }
+.scale-in   { animation: md-scale-in var(--md-duration-medium2) var(--md-motion-decelerate) both; }
+
+/* Staggered animation children */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+
+/* ══════════════════════════════════════════════
+   MD3 TYPOGRAPHY SCALE
+══════════════════════════════════════════════ */
+.display-large  { font-size: 57px; font-weight: 400; line-height: 64px; letter-spacing: -.25px; }
+.display-medium { font-size: 45px; font-weight: 400; line-height: 52px; }
+.display-small  { font-size: 36px; font-weight: 400; line-height: 44px; }
+.headline-large { font-size: 32px; font-weight: 400; line-height: 40px; }
+.headline-medium{ font-size: 28px; font-weight: 400; line-height: 36px; }
+.headline-small { font-size: 24px; font-weight: 400; line-height: 32px; }
+.title-large    { font-size: 22px; font-weight: 400; line-height: 28px; }
+.title-medium   { font-size: 16px; font-weight: 500; line-height: 24px; letter-spacing: .15px; }
+.title-small    { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: .1px; }
+.label-large    { font-size: 14px; font-weight: 500; line-height: 20px; letter-spacing: .1px; }
+.label-medium   { font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: .5px; }
+.label-small    { font-size: 11px; font-weight: 500; line-height: 16px; letter-spacing: .5px; }
+.body-large     { font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: .5px; }
+.body-medium    { font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: .25px; }
+.body-small     { font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: .4px; }
+
+/* Legacy typography helpers */
+.display  { font-family: 'Roboto Serif', 'Georgia', serif; }
+.heading  { font-family: 'Google Sans', sans-serif; font-weight: 700; }
+.label-caps {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--md-on-surface-variant);
+}
+
+/* ══════════════════════════════════════════════
+   MD3 SPINNER (Circular Progress)
+══════════════════════════════════════════════ */
+.spinner {
+  width: 36px; height: 36px;
+  border: 2.5px solid var(--md-surface-variant);
+  border-top-color: var(--md-primary);
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+  flex-shrink: 0;
+}
+.spinner.sm { width: 18px; height: 18px; border-width: 2px; }
+
+/* ══════════════════════════════════════════════
+   MD3 CARDS — Filled, Elevated, Outlined
+══════════════════════════════════════════════ */
+.card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-medium);
+  box-shadow: none;
+  transition: box-shadow var(--md-duration-short4) var(--md-motion-standard),
+              transform var(--md-duration-short4) var(--md-motion-standard);
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--md-primary);
+  opacity: 0;
+  transition: opacity var(--md-duration-short4) var(--md-motion-standard);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.card-hover:hover {
+  box-shadow: var(--md-elevation-2);
+  transform: translateY(-2px);
+}
+.card-hover:hover::before { opacity: .04; }
+
+.card-elevated {
+  background: var(--md-surface-1);
+  box-shadow: var(--md-elevation-1);
+  border: none;
+}
+.card-filled {
+  background: var(--md-surface-variant);
+  border: none;
+  box-shadow: none;
+}
+.card-tonal {
+  background: var(--md-secondary-container);
+  border: none;
+}
+
+/* ══════════════════════════════════════════════
+   MD3 BUTTONS — Filled, Tonal, Outlined, Text, Elevated
+══════════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 24px;
+  border-radius: var(--shape-full);
+  border: none;
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  font-size: 14px; font-weight: 500; letter-spacing: .1px;
+  cursor: pointer;
+  transition: box-shadow var(--md-duration-short4) var(--md-motion-standard),
+              transform var(--md-duration-short3) var(--md-motion-standard);
+  white-space: nowrap; flex-shrink: 0;
+  position: relative; overflow: hidden;
+  user-select: none;
+  outline: none;
+}
+
+/* MD3 State Layer */
+.btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.btn:hover::before  { opacity: .08; }
+.btn:focus::before  { opacity: .12; }
+.btn:active::before { opacity: .16; }
+.btn:disabled { opacity: .38; cursor: not-allowed; pointer-events: none; }
+
+/* Filled Button (Primary) */
+.btn-primary {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: none;
+}
+.btn-primary:hover { box-shadow: var(--md-elevation-1); }
+.btn-primary:active { box-shadow: none; }
+
+/* Tonal Button */
+.btn-tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  box-shadow: none;
+}
+.btn-tonal:hover { box-shadow: var(--md-elevation-1); }
+
+/* Elevated Button */
+.btn-elevated {
+  background: var(--md-surface-1);
+  color: var(--md-primary);
+  box-shadow: var(--md-elevation-1);
+}
+.btn-elevated:hover { box-shadow: var(--md-elevation-2); }
+
+/* Outlined Button */
+.btn-outline {
+  background: transparent;
+  color: var(--md-primary);
+  border: 1px solid var(--md-outline);
+  box-shadow: none;
+}
+.btn-outline:hover { background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
+
+/* Text Button */
+.btn-ghost {
+  background: transparent;
+  color: var(--md-primary);
+  border: none;
+  box-shadow: none;
+}
+.btn-ghost:hover { background: color-mix(in srgb, var(--md-primary) 8%, transparent); }
+
+/* Legacy compat */
+.btn-success {
+  background: #1E8A4C; color: #fff;
+  box-shadow: none;
+}
+.btn-success:hover { box-shadow: var(--md-elevation-1); }
+.btn-danger {
+  background: var(--md-error); color: var(--md-on-error);
+  box-shadow: none;
+}
+.btn-danger:hover { box-shadow: var(--md-elevation-1); }
+.btn-amber {
+  background: var(--amber); color: #fff;
+}
+
+/* Button Sizes */
+.btn-sm  { height: 32px; padding: 0 16px; font-size: 13px; }
+.btn-xs  { height: 26px; padding: 0 12px; font-size: 12px; }
+
+/* Icon Button */
+.btn-icon {
+  width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: none;
+  background: transparent; color: var(--md-on-surface-variant);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: background var(--md-duration-short4) var(--md-motion-standard);
+  flex-shrink: 0;
+}
+.btn-icon::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 50%;
+  background: currentColor; opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+}
+.btn-icon:hover::before  { opacity: .08; }
+.btn-icon:focus::before  { opacity: .12; }
+.btn-icon:active::before { opacity: .16; }
+.btn-icon.sm { width: 32px; height: 32px; }
+
+/* FAB — Floating Action Button */
+.fab {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px;
+  border-radius: var(--shape-large);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: none; cursor: pointer;
+  box-shadow: var(--md-elevation-3);
+  transition: box-shadow var(--md-duration-short4) var(--md-motion-standard),
+              transform var(--md-duration-short4) var(--md-motion-standard);
+  position: relative; overflow: hidden;
+}
+.fab:hover { box-shadow: var(--md-elevation-4); transform: translateY(-1px); }
+
+/* ══════════════════════════════════════════════
+   MD3 TEXT FIELDS — Filled & Outlined
+══════════════════════════════════════════════ */
+
+/* Outlined Field (default) */
+.input-field {
+  width: 100%; height: 56px;
+  border: 1px solid var(--md-outline);
+  border-radius: var(--shape-extra-small);
+  padding: 0 16px;
+  font-size: 16px; font-family: 'Google Sans', 'Roboto', sans-serif;
+  color: var(--md-on-surface); background: transparent;
+  outline: none;
+  transition: border-color var(--md-duration-short4) var(--md-motion-standard),
+              border-width var(--md-duration-short2) var(--md-motion-standard),
+              box-shadow var(--md-duration-short4) var(--md-motion-standard);
+}
+.input-field:hover:not(:focus) { border-color: var(--md-on-surface); }
+.input-field:focus {
+  border-color: var(--md-primary);
+  border-width: 2px;
+  box-shadow: none;
+}
+.input-field.error {
+  border-color: var(--md-error);
+  border-width: 2px;
+}
+.input-field::placeholder { color: var(--md-outline); }
+
+/* ══════════════════════════════════════════════
+   MD3 SNACKBAR
+══════════════════════════════════════════════ */
+.snackbar {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  border-radius: var(--shape-extra-small);
+  padding: 14px 24px;
+  font-size: 14px; font-weight: 500; letter-spacing: .25px;
+  z-index: 9999;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: var(--md-elevation-3);
+  transition: transform var(--md-duration-medium2) var(--md-motion-decelerate);
+  pointer-events: none;
+  min-width: 280px; max-width: 568px;
+}
+.snackbar.show { transform: translateX(-50%) translateY(0); }
+
+/* ══════════════════════════════════════════════
+   MD3 MESSAGE BANNERS (Toasts)
+══════════════════════════════════════════════ */
+.toast-error {
+  background: var(--md-error-container);
+  border: 1px solid var(--md-error-container);
+  color: var(--md-on-error-container);
+  border-radius: var(--shape-extra-small);
+  padding: 12px 16px; font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast-success {
+  background: var(--green-lt);
+  border: 1px solid var(--green-bd);
+  color: var(--green);
+  border-radius: var(--shape-extra-small);
+  padding: 12px 16px; font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ══════════════════════════════════════════════
+   MD3 PROGRESS INDICATORS
+══════════════════════════════════════════════ */
+.progress-track {
+  height: 4px; background: var(--md-surface-variant);
+  border-radius: 4px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 4px;
+  background: var(--md-primary);
+  transition: width .8s var(--md-motion-standard);
+}
+
+/* ══════════════════════════════════════════════
+   MD3 CHIPS & BADGES
+══════════════════════════════════════════════ */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 16px;
+  font-size: 14px; font-weight: 500; letter-spacing: .1px;
+  border-radius: var(--shape-small);
+  border: 1px solid var(--md-outline);
+  background: transparent; color: var(--md-on-surface-variant);
+  cursor: pointer;
+  transition: background var(--md-duration-short4) var(--md-motion-standard);
+}
+.chip:hover { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
+.chip.selected {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-color: transparent;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 500;
+  border-radius: var(--shape-full); padding: 3px 10px;
+  letter-spacing: .5px;
+}
+.badge-gold  { background: var(--amber-lt); color: #92520A; }
+.badge-blue  { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.badge-green { background: var(--green-lt); color: var(--green); }
+.badge-red   { background: var(--md-error-container); color: var(--md-on-error-container); }
+
+/* ══════════════════════════════════════════════
+   MD3 DIALOGS / MODALS
+══════════════════════════════════════════════ */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.32);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  animation: md-fade-in var(--md-duration-short4) var(--md-motion-standard);
+}
+.modal-box {
+  background: var(--md-surface);
+  border-radius: var(--shape-extra-large);
+  width: min(680px, 100%); max-height: 85vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: var(--md-elevation-5);
+  animation: md-spring-in var(--md-duration-medium4) var(--md-motion-spring);
+}
+.modal-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 24px 24px 16px;
+  flex-shrink: 0;
+}
+.modal-body   { flex: 1; overflow-y: auto; padding: 16px 24px; }
+.modal-footer {
+  padding: 16px 24px 24px;
+  display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════
+   UTILITY CLASSES
+══════════════════════════════════════════════ */
+.flex            { display: flex; }
+.flex-col        { display: flex; flex-direction: column; }
+.items-center    { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2  { gap: 8px; }
+.gap-3  { gap: 12px; }
+.gap-4  { gap: 16px; }
+.w-full { width: 100%; }
+.min-w-0{ min-width: 0; }
+.truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-only  { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ══════════════════════════════════════════════
+   MD3 SKELETON / SHIMMER
+══════════════════════════════════════════════ */
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--md-surface-variant) 25%,
+    color-mix(in srgb, var(--md-surface-variant) 70%, white) 50%,
+    var(--md-surface-variant) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--shape-extra-small);
+}
+
+/* ══════════════════════════════════════════════
+   GLASS EFFECT (Material You inspired)
+══════════════════════════════════════════════ */
+.glass {
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.5);
+}
+
+/* ══════════════════════════════════════════════
+   MD3 RIPPLE
+══════════════════════════════════════════════ */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple-container .ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(79,55,139,.2);
+  pointer-events: none;
+  animation: md-ripple .6s linear;
+}
+
+/* ══════════════════════════════════════════════
+   CANDLE ANIMATIONS (Brand)
+══════════════════════════════════════════════ */
+.candle-flame { animation: flame 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.candle-glow  { animation: glow 2.4s ease-in-out infinite; }

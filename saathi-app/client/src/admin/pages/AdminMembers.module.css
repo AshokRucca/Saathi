@@ -1,0 +1,92 @@
+/* AdminMembers.module.css */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.searchWrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+}
+.searchInput {
+  width: 100%;
+  height: 38px;
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 0 12px 0 36px;
+  font-size: 13px;
+  color: #e8eaf6;
+  outline: none;
+  transition: border-color .2s;
+}
+.searchInput:focus { border-color: #5b8dee; }
+.searchInput::placeholder { color: #5a6180; }
+
+.rolePills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rolePill {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: transparent;
+  font-size: 12px; font-weight: 500;
+  color: #8b93b0;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.rolePill:hover { background: rgba(255,255,255,.06); color: #e8eaf6; }
+.rolePillOn { background: rgba(91,141,238,.15) !important; color: #5b8dee !important; border-color: rgba(91,141,238,.3) !important; }
+
+.tableWrap {
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.memberCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+.memberAvatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+  opacity: .9;
+}
+.memberName {
+  font-size: 13px; font-weight: 600;
+  color: #e8eaf6; text-decoration: none;
+  transition: color .15s;
+  white-space: nowrap;
+}
+.memberName:hover { color: #5b8dee; }
+.memberEmail { font-size: 11px; color: #5a6180; white-space: nowrap; }
+
+.taskCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 120px;
+}
+.taskCount { font-size: 12px; color: #8b93b0; white-space: nowrap; min-width: 32px; }
+.taskBar   { flex: 1; height: 4px; background: rgba(255,255,255,.06); border-radius: 2px; overflow: hidden; }
+.taskBarFill { height: 100%; background: linear-gradient(90deg, #5b8dee, #34c88a); border-radius: 2px; transition: width .4s; }
+.taskPct { font-size: 11px; color: #5a6180; white-space: nowrap; min-width: 28px; text-align: right; }
+
+.actions { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: nowrap; }

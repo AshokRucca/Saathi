@@ -1,0 +1,337 @@
+/* ══════════════════════════════════════════════
+   Auth.module.css — Google Material Design 3
+   Saathi by Cosmic Soul
+   MD3: Container Transform · Tonal colors · Expressive motion
+══════════════════════════════════════════════ */
+
+/* ── Page Shell ──────────────────────────────────────────────── */
+@keyframes ambientPulse {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(10vw, -10vh) scale(1.1); }
+  66% { transform: translate(-5vw, 15vh) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, 
+    var(--md-background), 
+    var(--md-primary-container), 
+    var(--md-surface), 
+    var(--md-background)
+  );
+  background-size: 300% 300%;
+  animation: ambientPulse 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient Floating Orbs for Extra Interest */
+.page::before, .page::after {
+  content: '';
+  position: absolute;
+  width: 60vw; height: 60vw;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatOrb 25s infinite ease-in-out alternate;
+}
+.page::before {
+  background: rgba(66, 133, 244, 0.08); /* Google Blue Orb */
+  top: -20%; left: -20%;
+}
+.page::after {
+  background: rgba(52, 168, 83, 0.08); /* Google Green Orb */
+  bottom: -20%; right: -20%;
+  animation-delay: -12s;
+  animation-duration: 30s;
+}
+
+/* ══════════════════════════════════════════════
+   LEFT PANEL — Hero / Brand
+══════════════════════════════════════════════ */
+.left {
+  flex: 1;
+  background: color-mix(in srgb, var(--md-primary) 95%, transparent);
+  backdrop-filter: blur(10px);
+  padding: 56px 64px;
+  display: flex; flex-direction: column;
+  justify-content: center; color: #fff;
+  position: relative; overflow: hidden;
+  z-index: 10;
+}
+
+/* Material You dynamic backdrop blobs */
+.left::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255,255,255,.12) 0%,
+    rgba(255,255,255,.04) 40%,
+    transparent 70%);
+  top: -160px; right: -120px;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+.left::after {
+  content: '';
+  position: absolute;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(208,188,255,.2) 0%,
+    transparent 65%);
+  bottom: -120px; left: -80px;
+  pointer-events: none;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+/* Dot grid */
+.leftGrid {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,.09) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* ── Logo on Left ── */
+.logo {
+  margin-bottom: 56px; position: relative;
+}
+.logoImg {
+  height: 64px; width: auto;
+  mix-blend-mode: screen;
+  opacity: .95;
+}
+
+/* ── Headline ── */
+.headline {
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  position: relative;
+  letter-spacing: -.3px;
+}
+.headline em {
+  font-style: italic;
+  color: var(--md-primary-container);
+  font-family: 'Roboto Serif', serif;
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.75);
+  max-width: 420px;
+  margin-bottom: 48px;
+  position: relative;
+  letter-spacing: .3px;
+}
+
+/* ── Feature chips ── */
+.featureList {
+  display: flex; flex-direction: column;
+  gap: 10px; position: relative;
+}
+.featureItem {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 14px; font-weight: 500; letter-spacing: .1px;
+  color: rgba(255,255,255,.88);
+  padding: 10px 16px;
+  border-radius: var(--shape-full);
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(8px);
+  transition: background var(--md-duration-short4) var(--md-motion-standard),
+              transform var(--md-duration-short4) var(--md-motion-standard),
+              border-color var(--md-duration-short4) var(--md-motion-standard);
+}
+.featureItem:hover {
+  background: rgba(255,255,255,.18);
+  transform: translateX(6px);
+  border-color: rgba(255,255,255,.3);
+}
+.featureIcon {
+  font-size: 18px; width: 28px; text-align: center; flex-shrink: 0;
+}
+
+/* Onboarding steps */
+.onboardingSteps { display: flex; flex-direction: column; gap: 18px; position: relative; }
+.step {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 14px; color: rgba(255,255,255,.85);
+}
+.stepNum {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  border: 1.5px solid rgba(255,255,255,.28);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: #fff; flex-shrink: 0;
+}
+
+/* Candle */
+.candleWrap {
+  position: absolute; bottom: 52px; right: 60px;
+  opacity: .22;
+}
+.candleFlame { animation: flame 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
+
+/* ══════════════════════════════════════════════
+   RIGHT PANEL — Form
+══════════════════════════════════════════════ */
+.right {
+  width: 520px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 48px 40px;
+  background: transparent; /* Let ambient background show through */
+  z-index: 10;
+}
+
+/* ── MD3 Card ── */
+.card {
+  background: color-mix(in srgb, var(--md-surface) 85%, transparent);
+  backdrop-filter: blur(24px);
+  border-radius: var(--shape-extra-large);
+  padding: 40px 36px;
+  width: 100%; max-width: 440px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 40%, transparent);
+}
+
+/* Card logo row */
+.cardLogo {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 28px;
+}
+.cardLogoImg {
+  height: 36px; width: auto;
+}
+.cardLogoDivider {
+  width: 1px; height: 22px;
+  background: var(--md-outline-variant);
+}
+.cardLogoSub {
+  font-size: 11px; font-weight: 500;
+  color: var(--md-on-surface-variant); letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+/* Card header */
+.cardHeader { margin-bottom: 28px; }
+.cardTitle {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 28px; font-weight: 400;
+  color: var(--md-on-surface);
+  margin-bottom: 4px;
+  letter-spacing: 0px;
+}
+.cardSub {
+  font-size: 14px; letter-spacing: .25px;
+  color: var(--md-on-surface-variant);
+}
+
+/* ── MD3 Form ── */
+.form { display: flex; flex-direction: column; gap: 20px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label {
+  font-size: 12px; font-weight: 500;
+  color: var(--md-on-surface-variant);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+/* MD3 Outlined TextField wrapper */
+.inputWrap { position: relative; }
+.inputIcon {
+  position: absolute; left: 16px; top: 50%;
+  transform: translateY(-50%); color: var(--md-outline);
+  pointer-events: none; transition: color var(--md-duration-short4) var(--md-motion-standard);
+}
+.inputWrap:focus-within .inputIcon { color: var(--md-primary); }
+.inputWrap .input-field {
+  border-radius: var(--shape-extra-small);
+  padding-left: 48px;
+}
+
+/* MD3 Submit Button — filled */
+.submitBtn {
+  width: 100%; height: 48px; font-size: 14px; letter-spacing: .1px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-radius: var(--shape-full);
+  border: none; font-weight: 500;
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: box-shadow var(--md-duration-short4) var(--md-motion-standard);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 4px;
+}
+/* MD3 state layer */
+.submitBtn::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit;
+  background: currentColor; opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+  pointer-events: none;
+}
+.submitBtn:hover:not(:disabled) { box-shadow: var(--md-elevation-1); }
+.submitBtn:hover:not(:disabled)::before { opacity: .08; }
+.submitBtn:active:not(:disabled)::before { opacity: .16; }
+.submitBtn:active:not(:disabled) { box-shadow: none; }
+.submitBtn:disabled { opacity: .38; cursor: not-allowed; }
+
+/* Divider */
+.orDivider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 8px 0;
+}
+.orLine { flex: 1; height: 1px; background: var(--md-outline-variant); }
+.orText { font-size: 12px; color: var(--md-on-surface-variant); font-weight: 500; letter-spacing: .4px; }
+
+/* Password strength */
+.strengthBar { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.strengthTrack { flex:1; height:4px; background:var(--md-surface-variant); border-radius:2px; overflow:hidden; }
+.strengthFill  { height:100%; border-radius:2px; transition: width .4s, background .4s; }
+
+/* Bottom link */
+.switchLink {
+  text-align: center; font-size: 14px; letter-spacing: .25px;
+  color: var(--md-on-surface-variant);
+  margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid var(--md-outline-variant);
+}
+.link {
+  color: var(--md-primary); font-weight: 500;
+  text-decoration: none;
+  transition: color var(--md-duration-short3) var(--md-motion-standard),
+              text-decoration var(--md-duration-short3);
+}
+.link:hover { color: var(--md-on-primary-container); text-decoration: underline; }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .page { flex-direction: column; }
+  .left { padding: 40px 28px; min-height: 300px; justify-content: flex-start; }
+  .headline { font-size: 32px; margin-bottom: 12px; }
+  .sub { margin-bottom: 28px; font-size: 15px; }
+  .featureList { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .featureItem { padding: 7px 14px; font-size: 13px; }
+  .candleWrap { display: none; }
+  .right { width: 100%; padding: 28px 20px; }
+  .card { max-width: 100%; padding: 32px 24px; border-radius: var(--shape-large); }
+}

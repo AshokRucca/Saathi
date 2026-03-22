@@ -1,0 +1,114 @@
+/* ProfilePage.module.css — Saathi Brand v3 */
+.backdrop {
+  position: fixed; inset: 0;
+  background: rgba(28,17,64,.5);
+  backdrop-filter: blur(6px);
+  z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeInFast .2s ease;
+}
+
+.sheet {
+  background: var(--surf);
+  border-radius: 24px;
+  width: min(560px, 100%);
+  max-height: 92vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 24px 80px rgba(28,17,64,.25);
+  border: 1px solid var(--outline2);
+  animation: popSpring .35s cubic-bezier(.34,1.56,.64,1);
+}
+
+.header {
+  height: 60px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--outline2); flex-shrink: 0;
+  background: linear-gradient(135deg, var(--brand-xlt), var(--surf));
+}
+.title { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; color: var(--on); }
+
+.body {
+  flex: 1; overflow-y: auto; padding: 20px;
+  display: flex; flex-direction: column; gap: 18px;
+}
+
+/* Avatar */
+.avatarSection {
+  display: flex; align-items: center; gap: 16px;
+  padding: 4px 0 8px;
+}
+.avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), var(--lavender));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 20px; font-weight: 800; flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(61,43,142,.3);
+}
+.avatarName  { font-size: 17px; font-weight: 700; color: var(--on); }
+.avatarEmail { font-size: 13px; color: var(--on2); margin-top: 2px; }
+.avatarSince { font-size: 11px; color: var(--on3); margin-top: 4px; }
+
+/* Stats */
+.statsRow { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+.statBox {
+  background: var(--surf3); border: 1.5px solid var(--outline2);
+  border-radius: var(--r12); padding: 12px 8px; text-align: center;
+  transition: transform .18s, box-shadow .18s;
+}
+.statBox:hover { transform: translateY(-2px); box-shadow: var(--sh1); }
+.statVal { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 800; line-height: 1; }
+.statLbl { font-size: 10px; color: var(--on3); margin-top: 4px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; }
+
+/* Tabs */
+.tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--outline2);
+}
+.tab {
+  flex: 1; height: 40px;
+  border: none; background: transparent;
+  font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+  color: var(--on2); cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: all .15s;
+}
+.tab:hover { color: var(--on); }
+.tabOn { color: var(--brand) !important; border-bottom-color: var(--brand); }
+.tabDanger { }
+.tabDanger.tabOn { color: var(--red) !important; border-bottom-color: var(--red); }
+
+/* Form */
+.form { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.sectionHead { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--on); margin-bottom: 2px; }
+.fieldGroup  { display: flex; flex-direction: column; gap: 5px; }
+.label       { font-size: 13px; font-weight: 600; color: var(--on2); }
+.hint        { font-size: 11px; color: var(--on3); }
+.infoRow {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; color: var(--on3);
+  background: var(--surf3); border-radius: var(--r8); padding: 8px 12px;
+}
+
+/* Danger zone */
+.dangerZone   { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.dangerBanner {
+  display: flex; gap: 12px;
+  background: var(--red-lt); border: 1.5px solid var(--red-bd);
+  border-radius: var(--r12); padding: 14px 16px;
+}
+.dangerTitle { font-size: 14px; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+.dangerSub   { font-size: 13px; color: #a33028; line-height: 1.55; }
+.delConfirmBox {
+  background: var(--red-lt); border: 1.5px solid var(--red-bd);
+  border-radius: var(--r12); padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.delConfirmText { font-size: 13px; color: var(--red); font-weight: 600; }
+
+@media (max-width: 500px) {
+  .statsRow { grid-template-columns: repeat(2,1fr); }
+}

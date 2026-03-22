@@ -1,0 +1,179 @@
+/* AppBar.module.css — Google Material Design 3 Top App Bar */
+
+/* MD3 Top App Bar — centered */
+.bar {
+  height: 64px;
+  background: var(--md-surface);
+  display: flex; align-items: center;
+  padding: 0 8px 0 4px;
+  gap: 8px; flex-shrink: 0;
+  position: sticky; top: 0; z-index: 20;
+  /* MD3 elevation on scroll would add shadow; static slightly tonal */
+  background: var(--md-surface-1);
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+
+/* ── Brand / Logo ── */
+.brand {
+  display: flex; align-items: center;
+  padding: 0 8px; flex-shrink: 0;
+}
+.brandLogo { height: 36px; width: auto; }
+
+/* ── Search — MD3 Search Bar ── */
+.searchWrap {
+  flex: 1; max-width: 540px; margin: 0 8px;
+  position: relative;
+}
+.searchIcon {
+  position: absolute; left: 16px; top: 50%;
+  transform: translateY(-50%); color: var(--md-on-surface-variant);
+  pointer-events: none;
+  transition: color var(--md-duration-short4) var(--md-motion-standard);
+}
+.searchWrap:focus-within .searchIcon { color: var(--md-primary); }
+.searchInp {
+  width: 100%; height: 44px;
+  background: var(--md-surface-variant);
+  border: none;
+  border-radius: var(--shape-full);
+  padding: 0 44px 0 48px;
+  font-size: 14px; font-family: 'Google Sans', 'Roboto', sans-serif;
+  letter-spacing: .25px;
+  color: var(--md-on-surface); outline: none;
+  transition: background var(--md-duration-short4) var(--md-motion-standard),
+              box-shadow var(--md-duration-short4) var(--md-motion-standard);
+}
+.searchInp:focus {
+  background: var(--md-surface);
+  box-shadow: var(--md-elevation-2);
+}
+.searchInp::placeholder { color: var(--md-on-surface-variant); }
+.clearBtn {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  color: var(--md-on-surface-variant);
+}
+
+/* ── Actions ── */
+.actions {
+  display: flex; align-items: center; gap: 6px; margin-left: auto;
+}
+
+/* ── Progress pill — MD3 linear progress container ── */
+.progPill {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 14px;
+  background: var(--md-surface-variant);
+  border-radius: var(--shape-full);
+  min-width: 130px;
+}
+.progTrack {
+  flex: 1; height: 4px;
+  background: color-mix(in srgb, var(--md-primary) 20%, var(--md-surface-variant));
+  border-radius: 2px; overflow: hidden;
+}
+.progFill {
+  height: 100%; border-radius: 2px;
+  background: var(--md-primary);
+  transition: width .7s var(--md-motion-standard);
+}
+.progLabel {
+  font-size: 12px; font-weight: 600; letter-spacing: .4px;
+  color: var(--md-primary); min-width: 32px; text-align: right;
+}
+
+/* Import button */
+.importBtn {
+  background: var(--md-surface-variant) !important;
+  border-color: transparent !important;
+  color: var(--md-on-surface-variant) !important;
+}
+.importBtn:hover:not(:disabled) {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+/* ── Avatar Button — MD3 no text ── */
+.avatarWrap { position: relative; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--md-primary);
+  color: var(--md-on-primary); border: none;
+  font-size: 13px; font-weight: 500; letter-spacing: .1px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: box-shadow var(--md-duration-short4) var(--md-motion-standard),
+              transform var(--md-duration-short4) var(--md-motion-standard);
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  position: relative; overflow: hidden;
+}
+.avatar::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: 50%;
+  background: currentColor; opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+  pointer-events: none;
+}
+.avatar:hover::before { opacity: .12; }
+.avatar:hover { box-shadow: var(--md-elevation-1); transform: scale(1.06); }
+
+/* ── Dropdown Menu — MD3 Menu ── */
+.menu {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: var(--md-surface);
+  border: none;
+  border-radius: var(--shape-extra-small);
+  box-shadow: var(--md-elevation-3);
+  min-width: 236px; z-index: 60; overflow: hidden;
+  animation: md-scale-in var(--md-duration-medium2) var(--md-motion-decelerate);
+  transform-origin: top right;
+}
+
+.menuHeader {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px;
+  background: var(--md-primary-container);
+}
+.menuAvatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--md-primary);
+  color: var(--md-on-primary); font-size: 14px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.menuName  { font-size: 14px; font-weight: 500; letter-spacing: .1px; color: var(--md-on-primary-container); }
+.menuEmail { font-size: 12px; letter-spacing: .4px; color: var(--md-on-primary-container); opacity: .75; margin-top: 2px; }
+
+.menuStats {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  padding: 12px 8px;
+}
+.menuStat  { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; }
+.menuStatVal { font-size: 16px; font-weight: 700; font-family: 'Google Sans', sans-serif; }
+.menuStatLbl { font-size: 10px; font-weight: 500; color: var(--md-on-surface-variant); letter-spacing: .5px; text-transform: uppercase; }
+
+.menuDivider { height: 1px; background: var(--md-outline-variant); }
+
+/* MD3 Menu Item */
+.menuItem {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 14px 16px;
+  border: none; background: transparent;
+  font-size: 14px; font-weight: 400; letter-spacing: .25px;
+  color: var(--md-on-surface); cursor: pointer;
+  transition: background var(--md-duration-short3) var(--md-motion-standard);
+  text-align: left; position: relative; overflow: hidden;
+}
+.menuItem::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--md-on-surface);
+  opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+  pointer-events: none;
+}
+.menuItem:hover::before { opacity: .08; }
+.menuItem svg { flex-shrink: 0; color: var(--md-on-surface-variant); }
+.menuItemDanger { color: var(--md-error) !important; }
+.menuItemDanger svg { color: var(--md-error) !important; }
+.menuItemDanger::before { background: var(--md-error) !important; }

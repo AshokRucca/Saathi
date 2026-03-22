@@ -1,0 +1,27 @@
+/* Dashboard.module.css — Google Material Design 3 */
+.shell {
+  display: flex; flex-direction: column;
+  height: 100vh; overflow: hidden;
+  background: var(--md-background);
+}
+.body {
+  display: flex; flex: 1; overflow: hidden;
+}
+.main {
+  flex: 1; overflow-y: auto;
+  display: flex; flex-direction: column;
+  scroll-behavior: smooth;
+  background: var(--md-background);
+}
+.main::-webkit-scrollbar { width: 4px; }
+.main::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 2px; }
+
+.tabContent {
+  padding: 20px 24px 80px;
+  display: flex; flex-direction: column;
+  gap: 16px; flex: 1;
+  animation: md-fade-in var(--md-duration-medium2) var(--md-motion-standard);
+}
+@media (max-width: 768px) {
+  .tabContent { padding: 14px 14px 80px; gap: 12px; }
+}

@@ -1,0 +1,58 @@
+/* HistoryTab.module.css — Saathi Brand v3 */
+.root { display: flex; flex-direction: column; gap: 20px; animation: fadeIn .3s ease; }
+
+.header { display: flex; align-items: center; justify-content: space-between; }
+.title  { font-size: 14px; font-weight: 700; color: var(--on); }
+
+.group {}
+.dateHeader {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px; padding: 0 4px;
+}
+.dateLabel { font-size: 11px; font-weight: 800; color: var(--on3); text-transform: uppercase; letter-spacing: .8px; white-space: nowrap; }
+.dateLine  { flex: 1; height: 1px; background: var(--outline2); }
+
+.items {
+  background: var(--surf);
+  border: 1.5px solid var(--outline2);
+  border-radius: var(--r16);
+  overflow: hidden;
+}
+
+.item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--outline2);
+  transition: background .15s;
+  animation: slideIn .25s ease both;
+}
+.item:last-child { border-bottom: none; }
+.item:hover { background: var(--surf3); }
+
+.dotWrap { padding-top: 3px; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.06);
+}
+.dotDone    { background: var(--green); box-shadow: 0 0 0 3px var(--green-lt); }
+.dotUndone  { background: var(--red);   box-shadow: 0 0 0 3px var(--red-lt);   }
+.dotReset   { background: var(--amber); box-shadow: 0 0 0 3px var(--amber-lt); }
+.dotDefault { background: var(--on3);   box-shadow: 0 0 0 3px var(--surf3);    }
+
+.body { flex: 1; min-width: 0; }
+.actionRow { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; }
+.actionBadge {
+  font-size: 10px; font-weight: 800; letter-spacing: .4px;
+  text-transform: uppercase; border-radius: 5px; padding: 2px 8px;
+}
+.postTitle {
+  font-size: 13px; color: var(--on); font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  line-height: 1.4;
+}
+.time { font-size: 11px; color: var(--on3); white-space: nowrap; flex-shrink: 0; margin-top: 3px; }
+
+.empty {
+  text-align: center; padding: 40px; color: var(--on3);
+  font-size: 14px; font-weight: 500;
+}

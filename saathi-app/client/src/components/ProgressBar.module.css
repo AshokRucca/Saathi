@@ -1,0 +1,85 @@
+/* ProgressBar.module.css — Google Material Design 3 */
+.wrap {
+  background: var(--md-surface-1);
+  border: none;
+  border-radius: var(--shape-medium);
+  padding: 20px 24px;
+  display: flex; align-items: center; gap: 20px;
+  box-shadow: var(--md-elevation-1);
+  animation: md-fade-in var(--md-duration-medium4) var(--md-motion-decelerate) .1s both;
+  transition: box-shadow var(--md-duration-short4) var(--md-motion-standard);
+}
+.wrap:hover { box-shadow: var(--md-elevation-2); }
+
+.info { flex: 1; min-width: 0; }
+.topRow { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.label {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 14px; font-weight: 500; letter-spacing: .1px;
+  color: var(--md-on-surface);
+}
+.pct {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--md-primary);
+  letter-spacing: -.5px;
+}
+
+/* MD3 Linear Progress Indicator */
+.track {
+  height: 4px; background: var(--md-surface-variant);
+  border-radius: 2px; overflow: hidden;
+  position: relative;
+}
+.fill {
+  height: 100%; border-radius: 2px;
+  background: var(--md-primary);
+  animation: barGrow .9s var(--md-motion-standard) both;
+  transition: width .9s var(--md-motion-standard);
+  position: relative;
+}
+/* Shimmer on top of progress = MD3 indeterminate feel */
+.fill::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.subRow { display: flex; gap: 16px; margin-top: 10px; }
+.sub { font-size: 12px; color: var(--md-on-surface-variant); font-weight: 400; letter-spacing: .4px; display: flex; align-items: center; gap: 4px; }
+.subVal { font-weight: 600; color: var(--md-on-surface); }
+
+/* Streak badge — MD3 Tonal Card */
+.streakBadge {
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--amber-lt);
+  border-radius: var(--shape-medium); padding: 14px 18px; flex-shrink: 0;
+  min-width: 84px; text-align: center;
+}
+.streakIcon { font-size: 22px; line-height: 1; margin-bottom: 4px; animation: float 4s ease-in-out infinite; }
+.streakNum {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 22px; font-weight: 700; color: var(--amber); line-height: 1;
+}
+.streakLabel { font-size: 10px; font-weight: 500; letter-spacing: .8px; color: #92520A; text-transform: uppercase; margin-top: 3px; }
+
+/* Mini week bars */
+.weekBars { display: flex; gap: 5px; align-items: flex-end; height: 40px; margin-left: 16px; }
+.weekBar {
+  width: 6px; border-radius: 3px 3px 0 0;
+  background: var(--md-outline-variant); min-height: 6px;
+  transition: all var(--md-duration-medium1) var(--md-motion-standard);
+  cursor: default; position: relative;
+}
+.weekBar:hover { filter: brightness(1.15); }
+.weekBar[title]:hover::after {
+  content: attr(title);
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%);
+  background: var(--md-inverse-surface); color: var(--md-inverse-on-surface);
+  font-size: 10px; font-weight: 500; letter-spacing: .4px;
+  border-radius: var(--shape-extra-small); padding: 4px 8px;
+  white-space: nowrap; pointer-events: none;
+}

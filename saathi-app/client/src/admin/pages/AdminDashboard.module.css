@@ -1,0 +1,64 @@
+/* AdminDashboard.module.css */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.statCard {
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .2s, transform .2s;
+}
+.statCard:hover { border-color: rgba(255,255,255,.14); transform: translateY(-1px); }
+.statIcon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.statVal {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 28px; font-weight: 700; line-height: 1;
+}
+.statLbl { font-size: 12px; color: #8b93b0; }
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) { .twoCol { grid-template-columns: 1fr; } }
+
+.panel {
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 14px;
+  padding: 20px;
+}
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.panelTitle {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: #e8eaf6;
+  margin-bottom: 14px;
+}
+
+.roleList { display: flex; flex-direction: column; gap: 10px; }
+.roleRow  { display: flex; align-items: center; gap: 10px; }
+.roleBar  {
+  flex: 1; height: 6px;
+  background: rgba(255,255,255,.06);
+  border-radius: 3px; overflow: hidden;
+}
+.roleBarFill { height: 100%; border-radius: 3px; transition: width .6s ease; }
+.roleCount { font-size: 13px; font-weight: 600; color: #8b93b0; min-width: 24px; text-align: right; }

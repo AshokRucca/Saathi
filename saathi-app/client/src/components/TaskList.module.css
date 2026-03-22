@@ -1,0 +1,169 @@
+/* TaskList.module.css — Google Material Design 3 */
+.root { display: flex; flex-direction: column; gap: 8px; }
+
+/* Week section */
+.weekSection { display: flex; flex-direction: column; gap: 4px; }
+.weekHeader {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: var(--shape-small);
+  border: none; background: transparent;
+  cursor: pointer; width: 100%; text-align: left;
+  transition: background var(--md-duration-short4) var(--md-motion-standard);
+  position: relative; overflow: hidden;
+}
+.weekHeader::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--md-on-surface);
+  opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+  pointer-events: none;
+}
+.weekHeader:hover::before { opacity: .06; }
+.weekHeader:active::before { opacity: .12; }
+
+.weekStripe { width: 3px; height: 20px; border-radius: 2px; flex-shrink: 0; }
+.weekTitle  {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 14px; font-weight: 500; letter-spacing: .1px;
+  color: var(--md-on-surface);
+}
+.weekRange  { font-size: 12px; color: var(--md-on-surface-variant); margin-left: 4px; font-weight: 400; }
+.weekCount  {
+  margin-left: auto;
+  font-size: 11px; font-weight: 500; letter-spacing: .4px;
+  color: var(--md-on-secondary-container);
+  background: var(--md-secondary-container);
+  border-radius: var(--shape-full); padding: 2px 10px;
+}
+.weekChev { color: var(--md-on-surface-variant); transition: transform var(--md-duration-medium1) var(--md-motion-standard); flex-shrink: 0; }
+.collapsed { transform: rotate(-90deg); }
+
+/* Post list */
+.postList {
+  display: flex; flex-direction: column; gap: 3px;
+  padding-left: 12px;
+}
+
+/* Empty state */
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 12px;
+  padding: 64px 24px; text-align: center;
+  animation: md-fade-in var(--md-duration-medium2) var(--md-motion-standard);
+}
+.empty p { font-size: 14px; color: var(--md-on-surface-variant); font-weight: 500; letter-spacing: .25px; }
+
+/* ── MD3 List Item (Task Row) ── */
+.row {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--shape-extra-small);
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+  transition: background var(--md-duration-short4) var(--md-motion-standard),
+              border-color var(--md-duration-short4) var(--md-motion-standard),
+              box-shadow var(--md-duration-short4) var(--md-motion-standard);
+  position: relative; overflow: hidden;
+  animation: md-slide-in-right var(--md-duration-medium2) var(--md-motion-decelerate) both;
+}
+
+/* MD3 State Layer */
+.row::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--md-primary);
+  opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.row:hover { box-shadow: var(--md-elevation-1); }
+.row:hover::after { opacity: .05; }
+
+.row.active {
+  background: var(--md-primary-container);
+  border-color: var(--md-primary);
+}
+.row.done {
+  background: color-mix(in srgb, var(--green) 6%, var(--md-surface));
+  border-color: color-mix(in srgb, var(--green) 30%, var(--md-outline-variant));
+}
+
+/* MD3 Checkbox */
+.check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--md-outline);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--md-duration-short4) var(--md-motion-standard),
+              background var(--md-duration-short4) var(--md-motion-standard),
+              transform var(--md-duration-short4) var(--md-motion-spring);
+  flex-shrink: 0; position: relative; overflow: hidden;
+}
+.check::before {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit;
+  background: var(--md-primary); opacity: 0;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+}
+.check:hover::before { opacity: .08; }
+.check:hover { border-color: var(--md-primary); transform: scale(1.08); }
+.check.checked {
+  background: var(--green);
+  border-color: var(--green);
+  transform: scale(1.0);
+}
+.check.checked:hover { transform: scale(1.06); }
+
+/* Body */
+.body { flex: 1; min-width: 0; }
+.dateLine {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--md-on-surface-variant); font-weight: 500;
+  letter-spacing: .4px; margin-bottom: 2px;
+}
+.dayChip {
+  background: var(--md-primary-container); color: var(--md-on-primary-container);
+  border-radius: var(--shape-extra-small); padding: 1px 6px;
+  font-size: 10px; font-weight: 500; letter-spacing: .4px;
+}
+.splChip {
+  background: var(--amber-lt); color: #92520A;
+  border-radius: var(--shape-extra-small); padding: 1px 6px;
+  font-size: 10px; font-weight: 500;
+}
+
+.title {
+  font-size: 14px; font-weight: 500; letter-spacing: .1px;
+  color: var(--md-on-surface);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 100%;
+  transition: color var(--md-duration-short3) var(--md-motion-standard);
+}
+.row:hover .title { color: var(--md-primary); }
+.done .title { text-decoration: line-through; color: var(--md-on-surface-variant); font-weight: 400; }
+.done:hover .title { color: var(--md-on-surface-variant); }
+
+.meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.typeChip {
+  font-size: 11px; font-weight: 500; letter-spacing: .3px;
+  border-radius: var(--shape-extra-small); padding: 2px 8px;
+}
+.time {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px; color: var(--md-on-surface-variant); font-weight: 400; letter-spacing: .4px;
+}
+.doneLabel {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px; color: var(--green); font-weight: 500;
+  background: var(--green-lt); border-radius: var(--shape-extra-small); padding: 2px 8px;
+}
+
+/* Arrow indicator */
+.chev { color: var(--md-on-surface-variant); transition: all var(--md-duration-short4) var(--md-motion-standard); opacity: 0; }
+.row:hover .chev { opacity: 1; color: var(--md-primary); transform: translateX(3px); }
+.chevActive { opacity: 1 !important; color: var(--md-primary) !important; }

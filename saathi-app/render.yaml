@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: saathi-calendar
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && cd client && npm install && npm run build && cd ..
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        fromService:
+          type: web
+          name: saathi-calendar
+          property: host
+      - key: DB_PATH
+        value: ./server/data/saathi.db
+    disk:
+      name: saathi-db
+      mountPath: /opt/render/project/src/server/data
+      sizeGB: 1

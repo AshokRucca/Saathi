@@ -1,0 +1,119 @@
+/* AdminMemberDetail.module.css */
+.back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: #8b93b0;
+  text-decoration: none; margin-bottom: 20px;
+  transition: color .15s;
+}
+.back:hover { color: #e8eaf6; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+/* Left */
+.left { display: flex; flex-direction: column; gap: 12px; }
+
+.profileCard {
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.avatarBig {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 24px; font-weight: 700; color: #fff;
+  margin-bottom: 14px;
+}
+.profileName  { font-size: 17px; font-weight: 700; color: #e8eaf6; margin-bottom: 4px; }
+.profileEmail { font-size: 12px; color: #8b93b0; margin-bottom: 12px; }
+.profileBadges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+.metaGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.metaStat { text-align: center; }
+.metaVal  { font-family: 'Google Sans', sans-serif; font-size: 22px; font-weight: 700; color: #5b8dee; }
+.metaLbl  { font-size: 11px; color: #8b93b0; margin-top: 2px; }
+
+.dateRow {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: #8b93b0; padding: 3px 0;
+  width: 100%;
+}
+.dateRow span:last-child { color: #c4c9e0; }
+
+.editCard {
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  padding: 20px;
+}
+.editTitle {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 14px; font-weight: 700; color: #e8eaf6;
+  margin-bottom: 16px;
+}
+
+/* Right */
+.right { display: flex; flex-direction: column; gap: 14px; }
+
+.sectionTitle {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 13px; font-weight: 700; color: #e8eaf6;
+  margin-bottom: 14px;
+}
+
+.progressCard, .weeksCard, .activityCard {
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.progressRow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.progressLabel { font-size: 13px; color: #8b93b0; }
+.progressPct { font-family: 'Google Sans', sans-serif; font-size: 16px; font-weight: 700; color: #5b8dee; }
+.progressTrack { height: 8px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.progressFill  { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #5b8dee, #34c88a); transition: width .6s ease; }
+.progressInfo  { font-size: 12px; color: #5a6180; }
+
+.weekRow  { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.weekRow:last-child { margin-bottom: 0; }
+.weekLabel { font-size: 12px; font-weight: 600; width: 52px; flex-shrink: 0; }
+.weekTrack { flex: 1; height: 6px; background: rgba(255,255,255,.06); border-radius: 3px; overflow: hidden; }
+.weekFill  { height: 100%; border-radius: 3px; transition: width .6s ease; }
+.weekCount { font-size: 11px; color: #8b93b0; width: 32px; flex-shrink: 0; }
+.weekPct   { font-size: 11px; color: #5a6180; width: 32px; text-align: right; flex-shrink: 0; }
+
+.actList { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; }
+.actList::-webkit-scrollbar { width: 4px; }
+.actList::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 2px; }
+
+.actRow {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.02);
+  transition: background .15s;
+}
+.actRow:hover { background: rgba(255,255,255,.05); }
+
+.actDot { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.dotGreen  { background: #34c88a; }
+.dotRed    { background: #f05252; }
+.dotYellow { background: #fbbf24; }
+
+.actBody   { flex: 1; min-width: 0; }
+.actAction { font-size: 11px; font-weight: 600; color: #8b93b0; margin-bottom: 2px; }
+.actTitle  { font-size: 13px; color: #c4c9e0; line-height: 1.4; }
+.actTime   { font-size: 11px; color: #5a6180; white-space: nowrap; margin-top: 2px; }

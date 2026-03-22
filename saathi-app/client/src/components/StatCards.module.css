@@ -1,0 +1,91 @@
+/* StatCards.module.css — Google Material Design 3 Cards */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+
+/* MD3 Elevated Card */
+.card {
+  background: var(--md-surface-1);
+  border: none;
+  border-radius: var(--shape-medium);
+  padding: 16px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--md-elevation-1);
+  transition: box-shadow var(--md-duration-short4) var(--md-motion-standard),
+              transform var(--md-duration-short4) var(--md-motion-standard);
+  animation: countUp .42s var(--md-motion-decelerate) both;
+  cursor: default;
+  position: relative; overflow: hidden;
+}
+/* MD3 state layer */
+.card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--md-on-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-duration-short3) var(--md-motion-standard);
+}
+.card:hover {
+  box-shadow: var(--md-elevation-2);
+  transform: translateY(-2px);
+}
+.card:hover::before { opacity: .04; }
+
+/* Decorative color orb */
+.card::after {
+  content: '';
+  position: absolute; top: -20px; right: -20px;
+  width: 90px; height: 90px;
+  border-radius: 50%; opacity: .07;
+  transition: transform .4s var(--md-motion-standard),
+              opacity .4s var(--md-motion-standard);
+}
+.card:hover::after { transform: scale(1.3); opacity: .12; }
+
+.iconRow { display: flex; align-items: center; justify-content: space-between; }
+
+/* MD3 icon container — tonal */
+.icon {
+  width: 40px; height: 40px;
+  border-radius: var(--shape-medium);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--md-duration-short4) var(--md-motion-spring);
+}
+.card:hover .icon { transform: scale(1.1) rotate(-4deg); }
+
+/* Trend badge */
+.trend {
+  font-size: 11px; font-weight: 500; letter-spacing: .25px;
+  border-radius: var(--shape-full); padding: 4px 10px;
+  display: flex; align-items: center; gap: 4px;
+}
+.trendUp   { background: var(--green-lt); color: var(--green); }
+.trendDown { background: var(--md-error-container); color: var(--md-error); }
+.trendFlat { background: var(--md-surface-variant); color: var(--md-on-surface-variant); }
+
+/* Value & Label */
+.value {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 32px; font-weight: 400; line-height: 1;
+  color: var(--md-on-surface); letter-spacing: -1px;
+}
+.label {
+  font-size: 12px; font-weight: 500; letter-spacing: .5px;
+  color: var(--md-on-surface-variant); text-transform: uppercase;
+}
+
+/* MD3 Tonal color variants */
+.c-purple .icon { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.c-purple::after { background: var(--md-primary); }
+.c-green  .icon { background: var(--green-lt); color: var(--green); }
+.c-green::after  { background: var(--green); }
+.c-amber  .icon { background: var(--amber-lt); color: var(--amber); }
+.c-amber::after  { background: var(--amber); }
+.c-red    .icon { background: var(--md-error-container); color: var(--md-error); }
+.c-red::after    { background: var(--md-error); }
